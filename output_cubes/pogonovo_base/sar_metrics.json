@@ -1,0 +1,16 @@
+{
+  "polygon_area_ha": 3471.15,
+  "T_delta_dB": 6.137,
+  "T_abs_delta_z": 2.601,
+  "changed_pixels": 466,
+  "changed_area_m2": 46600.0,
+  "max_cluster_pixels": 240,
+  "mean_abs_delta_z": 3.579,
+  "ActivityIndex": 10.797,
+  "orbit_pass": "descending",
+  "scenes_count": {
+    "baseline": 59,
+    "t1": 15,
+    "t2": 15
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "pogonovo_base": {
+    "polygon_area_ha": 3471.15,
+    "T_delta_dB": 6.137,
+    "T_abs_delta_z": 2.601,
+    "changed_pixels": 466,
+    "changed_area_m2": 46600.0,
+    "max_cluster_pixels": 240,
+    "mean_abs_delta_z": 3.579,
+    "ActivityIndex": 10.797,
+    "orbit_pass": "descending",
+    "scenes_count": {
+      "baseline": 59,
+      "t1": 15,
+      "t2": 15
+    }
+  },
+  "millerovo_airbase": {
+    "polygon_area_ha": 505.54,
+    "T_delta_dB": 6.016,
+    "T_abs_delta_z": 2.527,
+    "changed_pixels": 743,
+    "changed_area_m2": 74300.0,
+    "max_cluster_pixels": 76,
+    "mean_abs_delta_z": 3.757,
+    "ActivityIndex": 10.232,
+    "orbit_pass": "descending",
+    "scenes_count": {
+      "baseline": 30,
+      "t1": 8,
+      "t2": 7
+    }
+  },
+  "kostiantynivka_front": {
+    "polygon_area_ha": 4656.03,
+    "T_delta_dB": 6.052,
+    "T_abs_delta_z": 2.555,
+    "changed_pixels": 4669,
+    "changed_area_m2": 466900.0,
+    "max_cluster_pixels": 93,
+    "mean_abs_delta_z": 3.656,
+    "ActivityIndex": 12.064,
+    "orbit_pass": "descending",
+    "scenes_count": {
+      "baseline": 29,
+      "t1": 8,
+      "t2": 15
+    }
+  }
+}
