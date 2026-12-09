@@ -1,0 +1,66 @@
+{
+  "FCSiamDiff": {
+    "pogonovo_base": {
+      "F1_inside_AOI": 0.7865,
+      "Precision": 0.6717,
+      "Recall": 0.9485,
+      "FAR_outside_AOI_pct": 0.0346,
+      "TP_pixels": 442,
+      "FP_pixels": 216,
+      "FN_pixels": 24,
+      "Raw_SAR_FAR_outside_AOI_pct": 0.1051
+    },
+    "millerovo_airbase": {
+      "F1_inside_AOI": 0.6701,
+      "Precision": 0.6462,
+      "Recall": 0.6958,
+      "FAR_outside_AOI_pct": 0.929,
+      "TP_pixels": 517,
+      "FP_pixels": 283,
+      "FN_pixels": 226,
+      "Raw_SAR_FAR_outside_AOI_pct": 3.2912
+    },
+    "kostiantynivka_front": {
+      "F1_inside_AOI": 0.3723,
+      "Precision": 0.2971,
+      "Recall": 0.4986,
+      "FAR_outside_AOI_pct": 1.9562,
+      "TP_pixels": 2328,
+      "FP_pixels": 5509,
+      "FN_pixels": 2341,
+      "Raw_SAR_FAR_outside_AOI_pct": 7.405
+    }
+  },
+  "FCSiamConc": {
+    "pogonovo_base": {
+      "F1_inside_AOI": 0.78,
+      "Precision": 0.6965,
+      "Recall": 0.8863,
+      "FAR_outside_AOI_pct": 0.0148,
+      "TP_pixels": 413,
+      "FP_pixels": 180,
+      "FN_pixels": 53,
+      "Raw_SAR_FAR_outside_AOI_pct": 0.1051
+    },
+    "millerovo_airbase": {
+      "F1_inside_AOI": 0.5813,
+      "Precision": 0.4669,
+      "Recall": 0.7699,
+      "FAR_outside_AOI_pct": 1.0308,
+      "TP_pixels": 572,
+      "FP_pixels": 653,
+      "FN_pixels": 171,
+      "Raw_SAR_FAR_outside_AOI_pct": 3.2912
+    },
+    "kostiantynivka_front": {
+      "F1_inside_AOI": 0.2177,
+      "Precision": 0.1974,
+      "Recall": 0.2427,
+      "FAR_outside_AOI_pct": 1.9465,
+      "TP_pixels": 1133,
+      "FP_pixels": 4608,
+      "FN_pixels": 3536,
+      "Raw_SAR_FAR_outside_AOI_pct": 7.405
+    }
+  }
+}
