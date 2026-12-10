@@ -1,4 +1,3 @@
-import os
 import json
 from pathlib import Path
 import numpy as np
@@ -8,7 +7,7 @@ from torch.utils.data import DataLoader
 import matplotlib.pyplot as plt
 
 from dataset import BitemporalCubeDataset, DEFAULT_CUBES_DIR
-from arch import FCSiamDiff, FCSiamConc
+from arch import FCSiamDiff, FCSiamConc, SiameseMobileNetV2
 
 ALL_AOIS = ["pogonovo_base", "millerovo_airbase", "kostiantynivka_front"]
 RESULTS_DIR = Path(__file__).resolve().parent.parent / "model_results"
@@ -71,7 +70,14 @@ def run_fold(model_name: str, test_aoi: str, epochs: int = 35, batch_size: int =
     train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True)
     test_loader = DataLoader(test_ds, batch_size=1, shuffle=False)
 
-    model = FCSiamDiff(in_channels=7) if model_name == "FCSiamDiff" else FCSiamConc(in_channels=7)
+    if model_name == "FCSiamDiff":
+        model = FCSiamDiff(in_channels=7)
+    elif model_name == "FCSiamConc":
+        model = FCSiamConc(in_channels=7)
+    elif model_name == "SiameseMobileNetV2":
+        model = SiameseMobileNetV2(in_channels=7, pretrained=True)
+    else:
+        raise ValueError(f"Unknown model_name: {model_name}")
     model.to(device)
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
@@ -161,7 +167,7 @@ def main():
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     summary = {}
 
-    for model_name in ["FCSiamDiff", "FCSiamConc"]:
+    for model_name in ["FCSiamDiff", "FCSiamConc", "SiameseMobileNetV2"]:
         summary[model_name] = {}
         print(f"\n{'='*60}\nRunning 3-Fold Leave-One-AOI-Out CV: {model_name}\n{'='*60}")
         for test_aoi in ALL_AOIS:
