@@ -469,9 +469,9 @@ def save_visualizations(aoi_name, cfg, opt_t1, opt_t2, sar_res, viirs_t2, poly_m
 # ==============================================================================
 # 5. TILING INTO (8, 256, 256) CUBES FOR PYTORCH
 # ==============================================================================
-def export_patches(cube_t1: np.ndarray, cube_t2: np.ndarray, out_folder: str) -> int:
+def export_patches(cube_t1: np.ndarray, cube_t2: np.ndarray, poly_mask:np.ndarray, clean_mask: np.ndarray, out_folder: str) -> int:
     """
-    Tiles (8, H, W) tensors into (8, 256, 256) float32 patches for PyTorch DataLoader.
+    Tiles (8, H, W) tensors and (H, W) masks into 256x256 patches for PyTorch DataLoader.
     Channel order (0 -> 7):
       [0: R, 1: G, 2: B, 3: NIR, 4: NDVI, 5: SAR_VV (Z), 6: SAR_VH (Z), 7: VIIRS_FRP]
     """
@@ -482,15 +482,21 @@ def export_patches(cube_t1: np.ndarray, cube_t2: np.ndarray, out_folder: str) ->
         for x in range(0, w, PATCH_SIZE):
             p1 = cube_t1[:, y:y + PATCH_SIZE, x:x + PATCH_SIZE]
             p2 = cube_t2[:, y:y + PATCH_SIZE, x:x + PATCH_SIZE]
+            p_poly = poly_mask[y:y + PATCH_SIZE, x:x + PATCH_SIZE].astype(np.uint8)
+            p_target = clean_mask[y:y + PATCH_SIZE, x:x + PATCH_SIZE].astype(np.uint8)
 
             if p1.shape[1] < PATCH_SIZE or p1.shape[2] < PATCH_SIZE:
                 pad_h = PATCH_SIZE - p1.shape[1]
                 pad_w = PATCH_SIZE - p1.shape[2]
                 p1 = np.pad(p1, ((0, 0), (0, pad_h), (0, pad_w)), mode="constant", constant_values=0.0)
                 p2 = np.pad(p2, ((0, 0), (0, pad_h), (0, pad_w)), mode="constant", constant_values=0.0)
+                p_poly = np.pad(p_poly, ((0, pad_h), (0, pad_w)), mode="constant", constant_values=0)
+                p_target = np.pad(p_target, ((0, pad_h), (0, pad_w)), mode="constant", constant_values=0)
 
             np.save(os.path.join(out_folder, f"patch_{patch_idx:03d}_T1.npy"), p1.astype(np.float32))
             np.save(os.path.join(out_folder, f"patch_{patch_idx:03d}_T2.npy"), p2.astype(np.float32))
+            np.save(os.path.join(out_folder, f"patch_{patch_idx:03d}_poly.npy"), p_poly)
+            np.save(os.path.join(out_folder, f"patch_{patch_idx:03d}_target.npy"), p_target)
             patch_idx += 1
 
     return patch_idx
@@ -582,8 +588,8 @@ def main():
             viirs_t2,
         ], axis=0).astype(np.float32)
 
-        print("  [4/4] Exporting .npy patches (8, 256, 256), PNG maps, and JSON report...")
-        n_patches = export_patches(cube_t1, cube_t2, out_folder)
+        print("  [4/4] Exporting .npy patches (8, 256, 256), masks, PNG maps, and JSON report...")
+        n_patches = export_patches(cube_t1, cube_t2, poly_mask, sar_res["clean_mask"], out_folder)
         save_visualizations(aoi_name, cfg, opt_t1, opt_t2, sar_res, viirs_t2, poly_mask, out_folder)
 
         with open(os.path.join(out_folder, "sar_metrics.json"), "w", encoding="utf-8") as f:
